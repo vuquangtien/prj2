@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel · Multi-engine Malware Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="bg-grid"></div>
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Sentinel</div>
+          <div class="brand-sub">Multi-engine Malware Analysis</div>
+        </div>
+      </div>
+      <div class="topbar-meta" id="engine-meta">
+        <span class="dot dot-loading"></span>
+        <span>Loading engine…</span>
+      </div>
+    </header>
+
+    <!-- Hero / drop zone -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <h1>One file. Multiple analysis layers.</h1>
+        <p class="hero-sub">
+          Upload a file or ZIP archive for a transparent multi-layer report
+          across an independent antivirus adapter, local threat intelligence,
+          machine learning, YARA, PE structure and behavioral indicators.
+        </p>
+
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="file-input" hidden />
+          <div class="dropzone-inner">
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v3h16v-3"
+                      stroke="currentColor" stroke-width="1.5"
+                      stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="dropzone-title">Drop file here or click to browse</div>
+            <div class="dropzone-hint">Up to 100&nbsp;MiB · PE / ZIP / nested ZIP / any binary</div>
+          </div>
+        </label>
+
+        <div class="hero-pills">
+          <span class="pill"><span class="pill-icon">⬢</span>Hash signatures</span>
+          <span class="pill"><span class="pill-icon">⬢</span>YARA rules</span>
+          <span class="pill"><span class="pill-icon">⬢</span>PE structure</span>
+          <span class="pill"><span class="pill-icon">⬢</span>Entropy &amp; packers</span>
+          <span class="pill"><span class="pill-icon">⬢</span>Behaviour IOCs</span>
+          <span class="pill"><span class="pill-icon">⬢</span>Safe archive recursion</span>
+          <span class="pill"><span class="pill-icon">⬢</span>Engine status &amp; evidence</span>
+        </div>
+
+        <div class="demo-strip">
+          <div class="demo-label">Demo samples</div>
+          <div class="demo-buttons" id="demo-buttons">
+            <button class="demo-btn" data-sample="eicar">EICAR</button>
+            <button class="demo-btn" data-sample="notepad">Notepad</button>
+            <button class="demo-btn" data-sample="test">Test.exe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scanning state -->
+    <section class="scanning hidden" id="scanning">
+      <div class="scanning-card">
+        <div class="scanning-radar"></div>
+        <div class="scanning-text">
+          <div class="scanning-title">Analyzing <span id="scanning-name">file</span>…</div>
+          <div class="scanning-sub">Computing hashes, walking containers, parsing PE and evaluating YARA.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section class="result hidden" id="result">
+      <!-- Verdict header -->
+      <div class="verdict-card" id="verdict-card">
+        <div class="gauge-wrap">
+          <svg class="gauge" viewBox="0 0 120 120">
+            <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+            <circle class="gauge-fill" id="gauge-fill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="gauge-text">
+            <div class="gauge-score" id="gauge-score">0</div>
+            <div class="gauge-label">/ 100 risk score</div>
+          </div>
+        </div>
+          <div class="verdict-info">
+          <div class="verdict-pill" id="verdict-pill">No detection</div>
+          <h2 id="result-name">file.exe</h2>
+          <div class="verdict-meta" id="verdict-meta"></div>
+          <div class="verdict-summary">
+            <div class="summary-headline" id="summary-headline"></div>
+            <div class="summary-text" id="summary-text"></div>
+          </div>
+          <div class="verdict-actions">
+            <button class="btn btn-ghost" id="rescan-btn">Scan another file</button>
+            <button class="btn btn-ghost" id="download-btn">Download JSON report</button>
+            <button class="btn btn-ghost" id="download-md-btn">Download Markdown</button>
+            <button class="btn btn-ghost" id="download-html-btn">Download HTML</button>
+          </div>
+        </div>
+        <aside class="module-summary" aria-label="Analysis module summary">
+          <div class="module-ratio">
+            <span id="flagged-count">0</span><small>/</small><span id="available-count">0</span>
+          </div>
+          <div class="module-ratio-label">available modules flagged</div>
+          <div class="module-breakdown" id="module-breakdown"></div>
+          <div class="module-disclosure">Modules are correlated signals, not independent AV vendors.</div>
+        </aside>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="detections">Detection</button>
+        <button class="tab" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="pe">PE structure</button>
+        <button class="tab" data-tab="imports">Imports</button>
+        <button class="tab" data-tab="yara">YARA</button>
+        <button class="tab" data-tab="iocs">Strings &amp; IOCs</button>
+        <button class="tab" data-tab="archive" id="archive-tab">Archive tree</button>
+        <button class="tab" data-tab="raw">Raw JSON</button>
+      </nav>
+
+      <!-- Tab panels -->
+      <div class="tab-panel active" data-panel="detections">
+        <div class="card">
+          <div class="detection-heading">
+            <div>
+              <div class="card-title">Analysis results</div>
+              <div class="detection-title" id="detection-title">No modules have reported yet.</div>
+            </div>
+            <div class="detection-filters" id="detection-filters" aria-label="Filter analysis results">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="flagged">Flagged</button>
+              <button class="filter-btn" data-filter="other">Other</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table detection-table">
+              <thead>
+                <tr>
+                  <th>Analysis module</th>
+                  <th>Type</th>
+                  <th>Result</th>
+                  <th>Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="detections-tbody"></tbody>
+            </table>
+          </div>
+          <div class="analysis-disclaimer" id="analysis-disclaimer"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="overview">
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-title">Why this verdict</div>
+            <div class="factors" id="factors-list"></div>
+          </div>
+          <div class="card card-narrow">
+            <div class="card-title">Analyst summary</div>
+            <div class="kv" id="summary-kv"></div>
+          </div>
+          <div class="card card-narrow">
+            <div class="card-title">File</div>
+            <div class="kv" id="file-kv"></div>
+          </div>
+          <div class="card card-narrow">
+            <div class="card-title">Hashes</div>
+            <div class="kv kv-mono" id="hash-kv"></div>
+          </div>
+          <div class="card card-wide">
+            <div class="card-title">Signature / reputation</div>
+            <div class="panel-grid panel-grid-tight">
+              <div class="kv" id="signature-kv"></div>
+              <div class="kv" id="reputation-kv"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="pe">
+        <div class="card">
+          <div class="card-title">PE headers</div>
+          <div class="kv" id="pe-headers"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Sections</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>VA</th>
+                  <th>Virt size</th>
+                  <th>Raw size</th>
+                  <th>Entropy</th>
+                  <th>Flags</th>
+                </tr>
+              </thead>
+              <tbody id="sections-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Anomalies</div>
+          <div class="anomalies" id="anomalies"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="imports">
+        <div class="card">
+          <div class="card-title">Suspicious API groups</div>
+          <div class="api-groups" id="api-groups"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">All imports</div>
+          <div class="imports-list" id="imports-list"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="yara">
+        <div class="card">
+          <div class="card-title">YARA matches</div>
+          <div class="yara-list" id="yara-list"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="iocs">
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-title">Behaviour flags</div>
+            <div class="ioc-flags" id="ioc-flags"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">URLs</div>
+            <div class="ioc-list" id="ioc-urls"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">IPv4 addresses</div>
+            <div class="ioc-list" id="ioc-ips"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Domains</div>
+            <div class="ioc-list" id="ioc-domains"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Emails</div>
+            <div class="ioc-list" id="ioc-emails"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Registry keys</div>
+            <div class="ioc-list" id="ioc-registry"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Windows paths / mutexes</div>
+            <div class="ioc-list" id="ioc-paths"></div>
+          </div>
+          <div class="card card-wide">
+            <div class="card-title">String sample (<span id="strings-count">0</span> total)</div>
+            <pre class="strings-pre" id="strings-pre"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="archive" id="archive-panel">
+        <div class="panel-grid">
+          <div class="card card-narrow">
+            <div class="card-title">Container policy &amp; usage</div>
+            <div class="kv" id="container-kv"></div>
+          </div>
+          <div class="card card-wide">
+            <div class="card-title">Nested analysis path</div>
+            <div class="archive-tree" id="archive-tree"></div>
+          </div>
+          <div class="card card-wide">
+            <div class="card-title">Safety decisions</div>
+            <div class="archive-warnings" id="archive-warnings"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="raw">
+        <div class="card">
+          <div class="card-title">Raw JSON report</div>
+          <pre class="raw-json" id="raw-json"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error toast -->
+    <div class="toast hidden" id="toast"></div>
+
+    <footer class="footer">
+      Sentinel · educational static analyzer · static signals only — no execution, no sandboxing.
+    </footer>
+  </div>
+
+  <script src="/static/app.js?v=20260714-ui-cleanup2"></script>
+</body>
+</html>

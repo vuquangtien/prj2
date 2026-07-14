@@ -1,0 +1,37 @@
+{
+  "79d724c0ef795c91b98a9d1761c975abd4dcfeb8b914fef119943c9091eb2290": {
+    "family": "Wine system DLL",
+    "source": "analysis/results/corpus.json",
+    "description": "Clean corpus reference from a system DLL baseline."
+  },
+  "6190e91a5a7a76d3ece1df8469a96caaba1fd15d5b98ab9ed0feafae26231d48": {
+    "family": "Wine system DLL",
+    "source": "analysis/results/corpus.json",
+    "description": "Clean corpus reference from a system DLL baseline."
+  },
+  "191f3c43996e316de377dd0d2881a43643a3465578a7b1cee80c17b36174205e": {
+    "family": "Wine system DLL",
+    "source": "analysis/results/corpus.json",
+    "description": "Clean corpus reference from a system DLL baseline."
+  },
+  "b378b1bc5a649807b00ed3a72a0bfb276681a7eb4162afb96c9ae2e23026f09f": {
+    "family": "Wine system DLL",
+    "source": "analysis/results/corpus.json",
+    "description": "Clean corpus reference from a system DLL baseline."
+  },
+  "d646f205109eaaf6d31bc75741660c3f71822acac5a32d501e247b13de85a633": {
+    "family": "Wine system DLL",
+    "source": "analysis/results/corpus.json",
+    "description": "Clean corpus reference from a system DLL baseline."
+  },
+  "290a39aca27beaa36b4940bfb6dbfcdf8b309063c52bb38cae49785c01c2a713": {
+    "family": "Sample Notepad",
+    "source": "samples/notepad.exe",
+    "description": "Bundled benign demo sample used in the local corpus."
+  },
+  "6b4195e640a85ac32eb6f9628822a622057df1e459df7c17a12f97aeabc9415b": {
+    "family": "Sample Test Binary",
+    "source": "samples/test.exe",
+    "description": "Bundled demo sample used for low-risk calibration."
+  }
+}

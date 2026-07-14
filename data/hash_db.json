@@ -1,0 +1,20 @@
+{
+  "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f": {
+    "family": "EICAR-Test-File",
+    "severity": "test",
+    "source": "EICAR official test signature",
+    "description": "Industry-standard antivirus test file. Not actual malware."
+  },
+  "44d88612fea8a8f36de82e1278abb02f": {
+    "family": "EICAR-Test-File",
+    "severity": "test",
+    "source": "EICAR official test signature (MD5)",
+    "description": "Industry-standard antivirus test file. Not actual malware."
+  },
+  "3395856ce81f2b7382dee72602f798b642f14140": {
+    "family": "EICAR-Test-File",
+    "severity": "test",
+    "source": "EICAR official test signature (SHA1)",
+    "description": "Industry-standard antivirus test file. Not actual malware."
+  }
+}

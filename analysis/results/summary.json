@@ -1,0 +1,1258 @@
+{
+  "total": 112,
+  "by_category": {
+    "clean_baseline": {
+      "n": 80,
+      "mean": 5.85,
+      "median": 3.0,
+      "std": 10.02758694801496,
+      "min": 0,
+      "max": 58,
+      "verdicts": {
+        "Clean": 73,
+        "Low risk": 5,
+        "Suspicious": 2
+      }
+    },
+    "installers": {
+      "n": 6,
+      "mean": 24.0,
+      "median": 25.5,
+      "std": 16.673332000533065,
+      "min": 0,
+      "max": 49,
+      "verdicts": {
+        "Low risk": 3,
+        "Suspicious": 1,
+        "Clean": 2
+      }
+    },
+    "ctf_crackme": {
+      "n": 23,
+      "mean": 10.217391304347826,
+      "median": 10.0,
+      "std": 9.026321518272475,
+      "min": 0,
+      "max": 39,
+      "verdicts": {
+        "Clean": 19,
+        "Low risk": 4
+      }
+    },
+    "test_signature": {
+      "n": 1,
+      "mean": 100.0,
+      "median": 100.0,
+      "std": 0.0,
+      "min": 100,
+      "max": 100,
+      "verdicts": {
+        "Malicious": 1
+      }
+    },
+    "repo_samples": {
+      "n": 2,
+      "mean": 6.5,
+      "median": 6.5,
+      "std": 0.5,
+      "min": 6,
+      "max": 7,
+      "verdicts": {
+        "Clean": 2
+      }
+    }
+  },
+  "thresholds": {
+    "45": {
+      "clean_n": 88,
+      "clean_above": 3,
+      "fpr": 0.03409090909090909,
+      "eicar_above": 1
+    },
+    "70": {
+      "clean_n": 88,
+      "clean_above": 0,
+      "fpr": 0.0,
+      "eicar_above": 1
+    },
+    "90": {
+      "clean_n": 88,
+      "clean_above": 0,
+      "fpr": 0.0,
+      "eicar_above": 1
+    }
+  },
+  "performance": {
+    "mean_ms": 1002.2232142857143,
+    "median_ms": 190.0,
+    "p95_ms": 3829.949999999999,
+    "max_ms": 13230,
+    "total_bytes": 196185817,
+    "mean_size_kb": 1710.6045706612724
+  },
+  "factor_categories": {
+    "PE anomaly": 119,
+    "Imports": 29,
+    "Correlation": 4,
+    "YARA": 3,
+    "Behavior": 1,
+    "Hash": 1,
+    "PE": 1
+  },
+  "api_groups": {
+    "anti_analysis": 87,
+    "dynamic_loading": 87,
+    "filesystem": 36,
+    "persistence": 10,
+    "credential_theft": 3,
+    "code_injection": 3,
+    "process_manipulation": 16,
+    "crypto": 2,
+    "network": 1
+  },
+  "yara_rules": {
+    "Embedded_PE_In_Resource": 1,
+    "Suspicious_Persistence_RunKey": 1,
+    "EICAR_Test_File": 1
+  },
+  "anomalies_top": {
+    "Section '.bss' has zero raw size": 78,
+    "TLS callbacks present": 11,
+    "Unusually many sections": 7,
+    "High-entropy overlay": 6,
+    "Implausible compile timestamp": 3,
+    "High-entropy section '.rsrc'": 2,
+    "W+X section '.text'": 2,
+    "Section '.ndata' has zero raw size": 1,
+    "Zero compile timestamp": 1,
+    "High-entropy section '.text'": 1
+  },
+  "files": [
+    {
+      "name": "d3dx9_41.dll",
+      "category": "clean_baseline",
+      "size_kb": 4105.603515625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 2594
+    },
+    {
+      "name": "bcrypt.dll",
+      "category": "clean_baseline",
+      "size_kb": 572.6484375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 447
+    },
+    {
+      "name": "msisip.dll",
+      "category": "clean_baseline",
+      "size_kb": 146.1904296875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 115
+    },
+    {
+      "name": "mgmtapi.dll",
+      "category": "clean_baseline",
+      "size_kb": 118.2138671875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 103
+    },
+    {
+      "name": "localspl.dll",
+      "category": "clean_baseline",
+      "size_kb": 744.2822265625,
+      "verdict": "Low risk",
+      "score": 24,
+      "top_factor": "Persistence (2 APIs)",
+      "yara": [],
+      "duration_ms": 571
+    },
+    {
+      "name": "dmusic.dll",
+      "category": "clean_baseline",
+      "size_kb": 1295.455078125,
+      "verdict": "Clean",
+      "score": 11,
+      "top_factor": "Credential theft (1 APIs)",
+      "yara": [],
+      "duration_ms": 1244
+    },
+    {
+      "name": "d3dx9_31.dll",
+      "category": "clean_baseline",
+      "size_kb": 4105.158203125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 3159
+    },
+    {
+      "name": "wsnmp32.dll",
+      "category": "clean_baseline",
+      "size_kb": 132.6201171875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 104
+    },
+    {
+      "name": "d3dx10_38.dll",
+      "category": "clean_baseline",
+      "size_kb": 94.0341796875,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 71
+    },
+    {
+      "name": "xmllite.dll",
+      "category": "clean_baseline",
+      "size_kb": 722.7919921875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 503
+    },
+    {
+      "name": "srvsvc.dll",
+      "category": "clean_baseline",
+      "size_kb": 119.517578125,
+      "verdict": "Clean",
+      "score": 8,
+      "top_factor": "Persistence (1 APIs)",
+      "yara": [],
+      "duration_ms": 88
+    },
+    {
+      "name": "cfgmgr32.dll",
+      "category": "clean_baseline",
+      "size_kb": 165.255859375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 128
+    },
+    {
+      "name": "cards.dll",
+      "category": "clean_baseline",
+      "size_kb": 384.6025390625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 269
+    },
+    {
+      "name": "d3dx11_42.dll",
+      "category": "clean_baseline",
+      "size_kb": 439.8837890625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 294
+    },
+    {
+      "name": "kernel32.dll",
+      "category": "clean_baseline",
+      "size_kb": 2381.2734375,
+      "verdict": "Suspicious",
+      "score": 58,
+      "top_factor": "Code injection (4 APIs)",
+      "yara": [],
+      "duration_ms": 1724
+    },
+    {
+      "name": "mciwave.dll",
+      "category": "clean_baseline",
+      "size_kb": 259.921875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 192
+    },
+    {
+      "name": "wine-d3d8.dll",
+      "category": "clean_baseline",
+      "size_kb": 1315.4013671875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 933
+    },
+    {
+      "name": "bluetoothapis.dll",
+      "category": "clean_baseline",
+      "size_kb": 239.3876953125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 173
+    },
+    {
+      "name": "xactengine2_9.dll",
+      "category": "clean_baseline",
+      "size_kb": 1855.9423828125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 1246
+    },
+    {
+      "name": "icmui.dll",
+      "category": "clean_baseline",
+      "size_kb": 117.6962890625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 84
+    },
+    {
+      "name": "sppc.dll",
+      "category": "clean_baseline",
+      "size_kb": 134.669921875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 96
+    },
+    {
+      "name": "ksuser.dll",
+      "category": "clean_baseline",
+      "size_kb": 73.1650390625,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 52
+    },
+    {
+      "name": "utildll.dll",
+      "category": "clean_baseline",
+      "size_kb": 70.7158203125,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 52
+    },
+    {
+      "name": "xinputuap.dll",
+      "category": "clean_baseline",
+      "size_kb": 275.1962890625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 188
+    },
+    {
+      "name": "msnet32.dll",
+      "category": "clean_baseline",
+      "size_kb": 125.779296875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 104
+    },
+    {
+      "name": "advapi32.dll",
+      "category": "clean_baseline",
+      "size_kb": 1417.046875,
+      "verdict": "Low risk",
+      "score": 25,
+      "top_factor": "Persistence (11 APIs)",
+      "yara": [],
+      "duration_ms": 1035
+    },
+    {
+      "name": "dx8vb.dll",
+      "category": "clean_baseline",
+      "size_kb": 541.4990234375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 422
+    },
+    {
+      "name": "objsel.dll",
+      "category": "clean_baseline",
+      "size_kb": 547.1142578125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 491
+    },
+    {
+      "name": "dsuiext.dll",
+      "category": "clean_baseline",
+      "size_kb": 564.2587890625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 504
+    },
+    {
+      "name": "jscript.dll",
+      "category": "clean_baseline",
+      "size_kb": 4821.1689453125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 3342
+    },
+    {
+      "name": "nsi.dll",
+      "category": "clean_baseline",
+      "size_kb": 176.48046875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 167
+    },
+    {
+      "name": "d3dx10_43.dll",
+      "category": "clean_baseline",
+      "size_kb": 1424.59375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 1016
+    },
+    {
+      "name": "resampledmo.dll",
+      "category": "clean_baseline",
+      "size_kb": 678.185546875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 497
+    },
+    {
+      "name": "d3dx9_26.dll",
+      "category": "clean_baseline",
+      "size_kb": 4096.796875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 2963
+    },
+    {
+      "name": "photometadatahandler.dll",
+      "category": "clean_baseline",
+      "size_kb": 101.103515625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 91
+    },
+    {
+      "name": "odbccu32.dll",
+      "category": "clean_baseline",
+      "size_kb": 73.0361328125,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 72
+    },
+    {
+      "name": "msdasql.dll",
+      "category": "clean_baseline",
+      "size_kb": 865.6171875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 631
+    },
+    {
+      "name": "coremessaging.dll",
+      "category": "clean_baseline",
+      "size_kb": 133.8974609375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 96
+    },
+    {
+      "name": "vdmdbg.dll",
+      "category": "clean_baseline",
+      "size_kb": 118.7041015625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 90
+    },
+    {
+      "name": "wnaspi32.dll",
+      "category": "clean_baseline",
+      "size_kb": 139.98828125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 105
+    },
+    {
+      "name": "dhcpcsvc.dll",
+      "category": "clean_baseline",
+      "size_kb": 168.0087890625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 120
+    },
+    {
+      "name": "rasdlg.dll",
+      "category": "clean_baseline",
+      "size_kb": 132.2353515625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 100
+    },
+    {
+      "name": "d3dcompiler_47.dll",
+      "category": "clean_baseline",
+      "size_kb": 1051.9404296875,
+      "verdict": "Clean",
+      "score": 10,
+      "top_factor": "Unusually many sections",
+      "yara": [],
+      "duration_ms": 739
+    },
+    {
+      "name": "x3daudio1_2.dll",
+      "category": "clean_baseline",
+      "size_kb": 166.9619140625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 126
+    },
+    {
+      "name": "msvcp140.dll",
+      "category": "clean_baseline",
+      "size_kb": 4916.5166015625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 3256
+    },
+    {
+      "name": "printui.dll",
+      "category": "clean_baseline",
+      "size_kb": 150.1025390625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 109
+    },
+    {
+      "name": "xaudio2_3.dll",
+      "category": "clean_baseline",
+      "size_kb": 1561.189453125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 1170
+    },
+    {
+      "name": "hnetcfg.dll",
+      "category": "clean_baseline",
+      "size_kb": 1011.365234375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 945
+    },
+    {
+      "name": "d3dcompiler_36.dll",
+      "category": "clean_baseline",
+      "size_kb": 1054.984375,
+      "verdict": "Clean",
+      "score": 10,
+      "top_factor": "Unusually many sections",
+      "yara": [],
+      "duration_ms": 869
+    },
+    {
+      "name": "crtdll.dll",
+      "category": "clean_baseline",
+      "size_kb": 3928.2353515625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 2408
+    },
+    {
+      "name": "mapistub.dll",
+      "category": "clean_baseline",
+      "size_kb": 86.404296875,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 71
+    },
+    {
+      "name": "msvcp100.dll",
+      "category": "clean_baseline",
+      "size_kb": 4676.5126953125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 2718
+    },
+    {
+      "name": "d3dim.dll",
+      "category": "clean_baseline",
+      "size_kb": 73.5869140625,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 61
+    },
+    {
+      "name": "d3dx9_30.dll",
+      "category": "clean_baseline",
+      "size_kb": 4105.3173828125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 2198
+    },
+    {
+      "name": "vcomp110.dll",
+      "category": "clean_baseline",
+      "size_kb": 307.33984375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 181
+    },
+    {
+      "name": "propsys.dll",
+      "category": "clean_baseline",
+      "size_kb": 805.541015625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 457
+    },
+    {
+      "name": "dxgi.dll",
+      "category": "clean_baseline",
+      "size_kb": 1751.4892578125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 983
+    },
+    {
+      "name": "qdvd.dll",
+      "category": "clean_baseline",
+      "size_kb": 843.6162109375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 464
+    },
+    {
+      "name": "opencl.dll",
+      "category": "clean_baseline",
+      "size_kb": 326.6337890625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 186
+    },
+    {
+      "name": "inseng.dll",
+      "category": "clean_baseline",
+      "size_kb": 933.62890625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 521
+    },
+    {
+      "name": "msdrm.dll",
+      "category": "clean_baseline",
+      "size_kb": 144.6201171875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 91
+    },
+    {
+      "name": "d3dcompiler_38.dll",
+      "category": "clean_baseline",
+      "size_kb": 1055.03125,
+      "verdict": "Clean",
+      "score": 10,
+      "top_factor": "Unusually many sections",
+      "yara": [],
+      "duration_ms": 556
+    },
+    {
+      "name": "esent.dll",
+      "category": "clean_baseline",
+      "size_kb": 109.087890625,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 100
+    },
+    {
+      "name": "wmphoto.dll",
+      "category": "clean_baseline",
+      "size_kb": 2492.3056640625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 1387
+    },
+    {
+      "name": "dxtrans.dll",
+      "category": "clean_baseline",
+      "size_kb": 140.87109375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 87
+    },
+    {
+      "name": "virtdisk.dll",
+      "category": "clean_baseline",
+      "size_kb": 132.1025390625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 77
+    },
+    {
+      "name": "regapi.dll",
+      "category": "clean_baseline",
+      "size_kb": 72.3037109375,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 47
+    },
+    {
+      "name": "msi.dll",
+      "category": "clean_baseline",
+      "size_kb": 6837.6044921875,
+      "verdict": "Low risk",
+      "score": 30,
+      "top_factor": "Persistence (4 APIs)",
+      "yara": [],
+      "duration_ms": 3891
+    },
+    {
+      "name": "x3daudio1_7.dll",
+      "category": "clean_baseline",
+      "size_kb": 166.9345703125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 112
+    },
+    {
+      "name": "kernelbase.dll",
+      "category": "clean_baseline",
+      "size_kb": 7140.1572265625,
+      "verdict": "Suspicious",
+      "score": 58,
+      "top_factor": "Code injection (4 APIs)",
+      "yara": [],
+      "duration_ms": 3780
+    },
+    {
+      "name": "mtxdm.dll",
+      "category": "clean_baseline",
+      "size_kb": 482.11328125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 270
+    },
+    {
+      "name": "ctl3d32.dll",
+      "category": "clean_baseline",
+      "size_kb": 93.1943359375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 59
+    },
+    {
+      "name": "mciavi32.dll",
+      "category": "clean_baseline",
+      "size_kb": 389.9521484375,
+      "verdict": "Low risk",
+      "score": 21,
+      "top_factor": "Credential theft (2 APIs)",
+      "yara": [],
+      "duration_ms": 212
+    },
+    {
+      "name": "msvfw32.dll",
+      "category": "clean_baseline",
+      "size_kb": 555.4326171875,
+      "verdict": "Clean",
+      "score": 8,
+      "top_factor": "Persistence (1 APIs)",
+      "yara": [],
+      "duration_ms": 298
+    },
+    {
+      "name": "sechost.dll",
+      "category": "clean_baseline",
+      "size_kb": 664.1806640625,
+      "verdict": "Low risk",
+      "score": 21,
+      "top_factor": "Process injection capability chain",
+      "yara": [],
+      "duration_ms": 377
+    },
+    {
+      "name": "msftedit.dll",
+      "category": "clean_baseline",
+      "size_kb": 490.87109375,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 266
+    },
+    {
+      "name": "d3d9.dll",
+      "category": "clean_baseline",
+      "size_kb": 2019.66015625,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 1068
+    },
+    {
+      "name": "iprop.dll",
+      "category": "clean_baseline",
+      "size_kb": 63.875,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 44
+    },
+    {
+      "name": "xactengine3_5.dll",
+      "category": "clean_baseline",
+      "size_kb": 1863.392578125,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 995
+    },
+    {
+      "name": "msvcrtd.dll",
+      "category": "clean_baseline",
+      "size_kb": 3964.1513671875,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Section '.bss' has zero raw size",
+      "yara": [],
+      "duration_ms": 2122
+    },
+    {
+      "name": "python-3.11.5-amd64.exe",
+      "category": "installers",
+      "size_kb": 25324.8671875,
+      "verdict": "Low risk",
+      "score": 37,
+      "top_factor": "Persistence (3 APIs)",
+      "yara": [],
+      "duration_ms": 13230
+    },
+    {
+      "name": "BvSshClient-Inst.exe",
+      "category": "installers",
+      "size_kb": 25256.9296875,
+      "verdict": "Suspicious",
+      "score": 49,
+      "top_factor": "Persistence (2 APIs)",
+      "yara": [],
+      "duration_ms": 11606
+    },
+    {
+      "name": "npp.8.8.7.Installer.x64.exe",
+      "category": "installers",
+      "size_kb": 6760.8046875,
+      "verdict": "Low risk",
+      "score": 24,
+      "top_factor": "Persistence (2 APIs)",
+      "yara": [],
+      "duration_ms": 4079
+    },
+    {
+      "name": "winrar-x64-713vn.exe",
+      "category": "installers",
+      "size_kb": 3741.6953125,
+      "verdict": "Low risk",
+      "score": 27,
+      "top_factor": "High-entropy section '.rsrc'",
+      "yara": [],
+      "duration_ms": 2223
+    },
+    {
+      "name": "Notepad.exe",
+      "category": "installers",
+      "size_kb": 224.5,
+      "verdict": "Clean",
+      "score": 7,
+      "top_factor": "Implausible compile timestamp",
+      "yara": [],
+      "duration_ms": 124
+    },
+    {
+      "name": "VisualBoyAdvance-SDL.exe",
+      "category": "installers",
+      "size_kb": 1044.0,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 519
+    },
+    {
+      "name": "ch15.exe",
+      "category": "ctf_crackme",
+      "size_kb": 11.5,
+      "verdict": "Clean",
+      "score": 10,
+      "top_factor": "TLS callbacks present",
+      "yara": [],
+      "duration_ms": 14
+    },
+    {
+      "name": "WinAntiDbg0x100.exe",
+      "category": "ctf_crackme",
+      "size_kb": 14.0,
+      "verdict": "Clean",
+      "score": 6,
+      "top_factor": "Anti-debug / anti-VM (2 APIs)",
+      "yara": [],
+      "duration_ms": 17
+    },
+    {
+      "name": "check_key.exe",
+      "category": "ctf_crackme",
+      "size_kb": 139.666015625,
+      "verdict": "Clean",
+      "score": 10,
+      "top_factor": "TLS callbacks present",
+      "yara": [],
+      "duration_ms": 81
+    },
+    {
+      "name": "go.exe",
+      "category": "ctf_crackme",
+      "size_kb": 1314.0,
+      "verdict": "Clean",
+      "score": 3,
+      "top_factor": "Zero compile timestamp",
+      "yara": [],
+      "duration_ms": 698
+    },
+    {
+      "name": "reverse_or_reserve.exe",
+      "category": "ctf_crackme",
+      "size_kb": 18.0,
+      "verdict": "Clean",
+      "score": 10,
+      "top_factor": "TLS callbacks present",
+      "yara": [],
+      "duration_ms": 27
+    },
+    {
+      "name": "Anti.exe",
+      "category": "ctf_crackme",
+      "size_kb": 15.0,
+      "verdict": "Clean",
+      "score": 13,
+      "top_factor": "TLS callbacks present",
+      "yara": [],
+      "duration_ms": 18
+    },
+    {
+      "name": "chall.exe",
+      "category": "ctf_crackme",
+      "size_kb": 365.515625,
+      "verdict": "Clean",
+      "score": 10,
+      "top_factor": "TLS callbacks present",
+      "yara": [],
+      "duration_ms": 218
+    },
+    {
+      "name": "ImagePrc.exe",
+      "category": "ctf_crackme",
+      "size_kb": 124.0,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 72
+    },
+    {
+      "name": "Replace.exe",
+      "category": "ctf_crackme",
+      "size_kb": 40.0,
+      "verdict": "Clean",
+      "score": 7,
+      "top_factor": "W+X section '.text'",
+      "yara": [],
+      "duration_ms": 26
+    },
+    {
+      "name": "skippy.exe",
+      "category": "ctf_crackme",
+      "size_kb": 261.5283203125,
+      "verdict": "Clean",
+      "score": 10,
+      "top_factor": "TLS callbacks present",
+      "yara": [],
+      "duration_ms": 169
+    },
+    {
+      "name": "DrillBabyDrill.exe",
+      "category": "ctf_crackme",
+      "size_kb": 16744.720703125,
+      "verdict": "Clean",
+      "score": 13,
+      "top_factor": "High-entropy overlay",
+      "yara": [],
+      "duration_ms": 9683
+    },
+    {
+      "name": "Crackme1.exe",
+      "category": "ctf_crackme",
+      "size_kb": 12.0,
+      "verdict": "Clean",
+      "score": 7,
+      "top_factor": "Implausible compile timestamp",
+      "yara": [],
+      "duration_ms": 25
+    },
+    {
+      "name": "tiny.exe",
+      "category": "ctf_crackme",
+      "size_kb": 1.0,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 6
+    },
+    {
+      "name": "x360ce.exe",
+      "category": "ctf_crackme",
+      "size_kb": 15098.265625,
+      "verdict": "Low risk",
+      "score": 24,
+      "top_factor": "Rule Embedded_PE_In_Resource",
+      "yara": [
+        "Embedded_PE_In_Resource"
+      ],
+      "duration_ms": 8407
+    },
+    {
+      "name": "VeryEasyCrackme.exe",
+      "category": "ctf_crackme",
+      "size_kb": 1185.3720703125,
+      "verdict": "Low risk",
+      "score": 20,
+      "top_factor": "Anti-debug / anti-VM (5 APIs)",
+      "yara": [],
+      "duration_ms": 631
+    },
+    {
+      "name": "chall9.exe",
+      "category": "ctf_crackme",
+      "size_kb": 11.5,
+      "verdict": "Clean",
+      "score": 6,
+      "top_factor": "Anti-debug / anti-VM (2 APIs)",
+      "yara": [],
+      "duration_ms": 16
+    },
+    {
+      "name": "Easy Keygen.exe",
+      "category": "ctf_crackme",
+      "size_kb": 44.0,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 28
+    },
+    {
+      "name": "Easy_UnpackMe.exe",
+      "category": "ctf_crackme",
+      "size_kb": 48.0,
+      "verdict": "Clean",
+      "score": 7,
+      "top_factor": "W+X section '.GWan'",
+      "yara": [],
+      "duration_ms": 29
+    },
+    {
+      "name": "C1.exe",
+      "category": "ctf_crackme",
+      "size_kb": 278.5,
+      "verdict": "Low risk",
+      "score": 39,
+      "top_factor": "Rule Suspicious_Persistence_RunKey",
+      "yara": [
+        "Suspicious_Persistence_RunKey"
+      ],
+      "duration_ms": 170
+    },
+    {
+      "name": "Music_Player.exe",
+      "category": "ctf_crackme",
+      "size_kb": 36.0,
+      "verdict": "Clean",
+      "score": 0,
+      "top_factor": "—",
+      "yara": [],
+      "duration_ms": 28
+    },
+    {
+      "name": "WinAntiDbg0x300.exe",
+      "category": "ctf_crackme",
+      "size_kb": 73.5,
+      "verdict": "Clean",
+      "score": 6,
+      "top_factor": "Anti-debug / anti-VM (3 APIs)",
+      "yara": [],
+      "duration_ms": 56
+    },
+    {
+      "name": "bruterforced.exe",
+      "category": "ctf_crackme",
+      "size_kb": 136.9296875,
+      "verdict": "Clean",
+      "score": 10,
+      "top_factor": "TLS callbacks present",
+      "yara": [],
+      "duration_ms": 90
+    },
+    {
+      "name": "bitarts_evaluation.c.exe",
+      "category": "ctf_crackme",
+      "size_kb": 317.5,
+      "verdict": "Low risk",
+      "score": 24,
+      "top_factor": "W+X section '.text'",
+      "yara": [],
+      "duration_ms": 193
+    },
+    {
+      "name": "_eicar.com",
+      "category": "test_signature",
+      "size_kb": 0.06640625,
+      "verdict": "Malicious",
+      "score": 100,
+      "top_factor": "Test signature match (EICAR-Test-File)",
+      "yara": [
+        "EICAR_Test_File"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "notepad.exe",
+      "category": "repo_samples",
+      "size_kb": 224.5,
+      "verdict": "Clean",
+      "score": 7,
+      "top_factor": "Implausible compile timestamp",
+      "yara": [],
+      "duration_ms": 121
+    },
+    {
+      "name": "test.exe",
+      "category": "repo_samples",
+      "size_kb": 95.5,
+      "verdict": "Clean",
+      "score": 6,
+      "top_factor": "Anti-debug / anti-VM (4 APIs)",
+      "yara": [],
+      "duration_ms": 68
+    }
+  ]
+}

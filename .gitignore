@@ -1,0 +1,34 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.venv-ember2024/
+.env
+.env.*
+!.env.example
+.coverage
+htmlcov/
+reports/
+samples/incoming/
+# Local PE samples require an explicit provenance/license review before release.
+samples/*.exe
+# Generated test/corpus artifacts can contain local paths or AV test signatures.
+analysis/_eicar.com
+analysis/results/corpus.json
+# External benchmark outputs can contain sample identifiers and local metadata.
+analysis/results/benchmarks/
+# External research corpora contain third-party binaries and live malware.
+DikeDataset-main/
+# Reproducible downloads; keep source repositories small.
+data/malwarebazaar.sha256
+data/models/*.model
+*.log
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+.DS_Store
+.idea/
+.vscode/
